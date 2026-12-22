@@ -28,7 +28,7 @@ namespace Decidir.Services
             CheckoutResponse checkoutResponse = new CheckoutResponse();
             this.Headers["apikey"] = this.PrivateApiKey;
             this.RestClientCheckout = new RestClient(this.EndPointCheckout, this.Headers, CONTENT_TYPE_APP_JSON);
-            RestResponse result = this.RestClientCheckout.Post("payments/link", CheckoutRequest.toJson(checkoutRequest));
+            RestResponse result = this.RestClientCheckout.Post("link", CheckoutRequest.toJson(checkoutRequest));
 
             Console.WriteLine("RESULTADO DE GENERACION DE LINK: " + result.StatusCode + " " + result.Response);
 
@@ -87,7 +87,7 @@ namespace Decidir.Services
             string queryString = BuildHistoryQueryString(historyRequest);
             string endpoint = string.IsNullOrEmpty(queryString) ? "get-history" : "get-history?" + queryString;
 
-            RestResponse result = this.RestClientCheckout.Get(endpoint);
+            RestResponse result = this.RestClientCheckout.Get(endpoint,"");
 
             Console.WriteLine("RESULTADO DE CONSULTA DE HISTORIAL: " + result.StatusCode + " " + result.Response);
 
@@ -153,20 +153,20 @@ namespace Decidir.Services
             if (request.installments.HasValue) queryParams.Add("installments=" + request.installments.Value);
             if (request.payment_method_id.HasValue) queryParams.Add("payment_method_id=" + request.payment_method_id.Value);
 
-            return string.Join("&", queryParams);
+            return string.Join("&", queryParams.ToArray());
         }
 
-        public List<TransactionDto> GetTransactionHistory(TransactionHistoryRequest transactionHistoryRequest)
+        public List<TransactionDto> GetTransactionHistory(string chargeId)
         {
             List<TransactionDto> transactionHistoryResponse = new List<TransactionDto>();
             this.Headers["apikey"] = this.PrivateApiKey;
             this.RestClientCheckout = new RestClient(this.EndPointCheckout, this.Headers, CONTENT_TYPE_APP_JSON);
 
-            string endpoint = string.IsNullOrEmpty(transactionHistoryRequest)
+            string endpoint = string.IsNullOrEmpty(chargeId)
                 ? "transaction/history"
-                : "transaction/history?charge_id=" + Uri.EscapeDataString(transactionHistoryRequest);
-
-            RestResponse result = this.RestClientCheckout.Get(endpoint);
+                : "transaction/history?chargeId=";
+            
+            RestResponse result = this.RestClientCheckout.Get(endpoint, Uri.EscapeDataString(chargeId));
 
             Console.WriteLine("RESULTADO DE CONSULTA DE HISTORIAL DE TRANSACCIONES: " + result.StatusCode + " " + result.Response);
 

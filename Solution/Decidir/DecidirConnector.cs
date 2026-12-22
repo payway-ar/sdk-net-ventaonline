@@ -12,7 +12,7 @@ namespace Decidir
         #region Constants
         public const string versionDecidir = "1.4.8";
 
-        private const string request_host_sandbox = "https://developers.decidir.com";
+        private const string request_host_sandbox = "https://developers-ventasonline.payway.com.ar";
         private const string request_host_production = "https://live.decidir.com";
         private const string request_host_qa = "http://decidir.payway-qa.tanzu.intra";
         private const string request_host_desa = "http://decidir.payway-dev.tanzu.intra";
@@ -21,7 +21,7 @@ namespace Decidir
         private const string request_path_closureQA = "/api/v1/";
         private const string request_path_internal_token = "/api/v1/transaction_gateway/";
         private const string request_path_checkout_production = "/api/checkout/";
-        private const string request_path_checkout_sandbox = "/api/checkout/";
+        private const string request_path_checkout_sandbox = "/api/v1/checkout-payment-button/";
         private const string request_path_checkout_qa = "/api/orchestrator/checkout/";
 
         private const string endPointSandbox = request_host_sandbox + request_path_payments; // https://developers.decidir.com/api/v2/;
@@ -241,9 +241,9 @@ namespace Decidir
             return this.checkoutService.GetHistory(historyRequest);
         }
 
-        public List<TransactionDto> CheckoutHistory(TransactionHistoryRequest transactionHistoryRequest)
+        public List<TransactionDto> CheckoutTransactionHistory(string chargeId)
         {
-            return this.checkoutService.GetTransactionHistory(transactionHistoryRequest);
+            return this.checkoutService.GetTransactionHistory(chargeId);
         }
 
         private string getXSource(String grouper, String developer)

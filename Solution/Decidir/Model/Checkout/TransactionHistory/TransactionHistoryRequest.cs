@@ -5,7 +5,7 @@ namespace Decidir.Model
 {
     public class TransactionHistoryRequest
     {
-        public string charge_id { get; set; }
+        public string chargeId { get; set; }
 
         public static string toJson(Object transactionHistory)
         {
